@@ -18,9 +18,9 @@ export default function MainMenu() {
         </div>
 
         <div className="menu-buttons">
-          <McButton href="/projects" labelDefault="Singleplayer" labelHover="Projects" />
-          <McButton href="/experience" labelDefault="Multiplayer" labelHover="Experience" />
-          <McButton href="/activities" labelDefault="Extracurriculars" labelHover="Activities" />
+          <McButton href="/projects" labelDefault="Projects" labelHover="Software & Math Builds" />
+          <McButton href="/experience" labelDefault="Experience & Research" labelHover="Work, Labs & Papers" />
+          <McButton href="/activities" labelDefault="Extracurriculars" labelHover="Clubs & Activities" />
           <div className="menu-buttons__row menu-buttons__row--split">
             <GlobeButton href={resume.url} />
             <McButton href="/options" labelDefault="Options..." labelHover="About" size="half" />

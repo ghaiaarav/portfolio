@@ -19,6 +19,11 @@ test("data integrity: all internal images referenced in portfolio.json exist on 
     if (p.imageUrl && p.imageUrl.startsWith("/")) imagesToCheck.push(p.imageUrl);
   });
 
+  // Papers
+  portfolioData.papers.forEach((paper) => {
+    if (paper.imageUrl && paper.imageUrl.startsWith("/")) imagesToCheck.push(paper.imageUrl);
+  });
+
   // Experience
   portfolioData.experience.forEach((e) => {
     if (e.imageUrl && e.imageUrl.startsWith("/")) imagesToCheck.push(e.imageUrl);
@@ -26,6 +31,14 @@ test("data integrity: all internal images referenced in portfolio.json exist on 
       if (m.src && m.src.startsWith("/")) imagesToCheck.push(m.src);
     });
   });
+
+  // Activity visuals added in v1.43
+  imagesToCheck.push(
+    "/activities/smc.png",
+    "/activities/physics-club.png",
+    "/activities/pokerbot.png",
+    "/activities/music/clair-de-lune.png"
+  );
 
   // Resources
   portfolioData.resources.forEach((r) => {
@@ -78,14 +91,22 @@ test("external confirmation protects external links but leaves mailto/tel alone"
 });
 
 test("portfolio content versions and values match requirements", () => {
-  assert.equal(portfolioData.version, "Portfolio v1.42");
-  assert.equal(portfolioData.resume.updated, "Nov 2026");
-  assert.ok(portfolioData.resume.preview.includes("topology preprint on arXiv"));
+  assert.equal(portfolioData.version, "Portfolio v1.43");
+  assert.equal(portfolioData.resume.updated, "Dec 2026");
+  assert.ok(portfolioData.resume.preview.includes("2611.18787"));
   assert.equal(portfolioData.contact.scholar, "https://scholar.google.com/citations?user=-fnGGHYAAAAJ");
+
+  const battle8 = portfolioData.projects.find((p) => p.id === "battle-of-the-eight");
+  assert.ok(battle8, "Battle of the Eight must be in projects");
+  assert.equal(battle8.demoUrl, "https://github.com/ghaiaarav/MATH285A-Final");
 
   const foldproof = portfolioData.projects.find((p) => p.id === "foldproof");
   assert.ok(foldproof, "FoldProof must be in projects");
   assert.ok(foldproof.tags.includes("Lean 4"));
+
+  const copsPaper = portfolioData.papers.find((p) => p.id === "cops-and-robbers");
+  assert.ok(copsPaper, "Cops & Robbers paper must be in papers");
+  assert.equal(copsPaper.url, "https://arxiv.org/pdf/2611.18787");
 
   const peer = portfolioData.experience.find((e) => e.id === "peer-connections");
   assert.ok(peer, "Peer Connections must be in experience");
@@ -93,6 +114,23 @@ test("portfolio content versions and values match requirements", () => {
   const smc = portfolioData.activities.sideQuests.find((sq) => sq.id === "smc");
   assert.ok(smc, "SMC must be in sideQuests");
 
+  const physicsClub = portfolioData.activities.sideQuests.find((sq) => sq.id === "physics-club");
+  assert.ok(physicsClub, "Physics & Astronomy Club must be in sideQuests");
+
   const noLimit = portfolioData.activities.sideQuests.find((sq) => sq.id === "no-limit");
   assert.ok(noLimit, "No Limit must be in sideQuests");
+
+  assert.ok(
+    portfolioData.honors.some((h) => h.title === "S.T. Saffold Leadership Scholarship"),
+    "S.T. Saffold Leadership Scholarship must be in honors"
+  );
+  assert.ok(
+    portfolioData.honors.some((h) => h.title === "SJSU Alumni Association Scholarship"),
+    "SJSU Alumni Association Scholarship must be in honors"
+  );
+  assert.ok(
+    portfolioData.activities.music.some((m) => m.album === "Clair de Lune"),
+    "Clair de Lune must be in activities.music"
+  );
+  assert.match(portfolioData.homeWidgets.musicRecs[0]?.album ?? "", /Piano Concerto No\. 2/i);
 });

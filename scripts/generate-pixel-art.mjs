@@ -737,6 +737,135 @@ function iconGrassBlock() {
   return c.outline();
 }
 
+/** Battle of the Eight: a Spleef/chess board with a diamond shovel and ember spark. */
+function iconBattle8() {
+  const c = new Canvas(ICON, ICON);
+  const N = 8;
+  const snow = [238, 244, 248];
+  const snowShade = [188, 206, 224];
+  const slate = [58, 66, 86];
+  const slateDark = [38, 44, 60];
+  isoCube(c, 16, 8, 12, {
+    top: (u, v) => {
+      const tx = Math.floor(u * N);
+      const ty = Math.floor(v * N);
+      if (tx >= 5 && ty >= 5) return [24, 28, 38]; // missing Spleef tile
+      return (tx + ty) % 2 === 0 ? snow : slate;
+    },
+    left: (u, v) => {
+      const ty = Math.floor(v * N);
+      return ty < 2 ? snowShade : slate;
+    },
+    right: (u, v) => {
+      const ty = Math.floor(v * N);
+      return ty < 2 ? snowShade : slateDark;
+    },
+  });
+
+  // Diagonal diamond shovel planted into the board.
+  const handle = [148, 102, 58];
+  const handleDark = [98, 66, 36];
+  const diaHi = [166, 248, 246];
+  const diaMid = [72, 208, 202];
+  const diaDark = [38, 136, 140];
+  for (let i = 0; i <= 11; i++) {
+    c.set(22 - i, 4 + i, i % 2 ? handle : handleDark);
+  }
+  c.poly(
+    [
+      [21, 2],
+      [27, 2],
+      [29, 4],
+      [27, 9],
+      [22, 9],
+      [20, 6],
+    ],
+    (x, y) => (x + y < 29 ? diaHi : x + y > 32 ? diaDark : diaMid)
+  );
+  sparkle(c, 7, 7, 2, [255, 248, 210], [255, 196, 68]);
+  return c.outline();
+}
+
+/** FoldProof: Ace of Spades behind a Lean-4 emerald verification shield. */
+function iconFoldProof() {
+  const c = new Canvas(ICON, ICON);
+  // Playing card angled slightly behind.
+  c.rect(5, 3, 14, 19, (x, y) => {
+    if (x === 5 || y === 3) return [250, 250, 252];
+    if (x === 18 || y === 21) return [184, 188, 198];
+    return [236, 238, 244];
+  });
+  c.stamp(
+    [
+      "..#..",
+      ".###.",
+      "#####",
+      "#####",
+      ".#.#.",
+      "..#..",
+      ".###.",
+    ],
+    { "#": [28, 30, 38] },
+    9,
+    8
+  );
+  c.set(7, 5, [198, 38, 44]);
+  c.set(7, 6, [198, 38, 44]);
+
+  // Verification shield in front (bottom-right).
+  const emHi = [132, 246, 166];
+  const emMid = [52, 186, 98];
+  const emDark = [24, 118, 62];
+  c.poly(
+    [
+      [14, 11],
+      [27, 11],
+      [27, 21],
+      [20.5, 29],
+      [14, 21],
+    ],
+    (x, y) => {
+      if (y <= 12 || x <= 15) return emHi;
+      if (x >= 25 || y >= 24) return emDark;
+      return emMid;
+    }
+  );
+  // Crisp white checkmark on the shield.
+  const check = [
+    ".....#.",
+    "....##.",
+    "#..##..",
+    "##.#...",
+    ".###...",
+    "..#....",
+  ];
+  c.stamp(check, { "#": [250, 254, 252] }, 17, 16);
+  return c.outline();
+}
+
+/** SJSU Peer Connections: a glowing lantern & golden handshake/spark. */
+function iconPeer() {
+  const c = new Canvas(ICON, ICON);
+  const iron = [70, 76, 86];
+  const ironLight = [126, 134, 148];
+  const ironDark = [40, 44, 52];
+  // Top ring + cap.
+  c.rect(13, 2, 6, 3, (x, y) => (y === 2 ? ironLight : x === 13 || x === 18 ? iron : undefined));
+  c.rect(10, 5, 12, 3, (x, y) => (y === 5 ? ironLight : iron));
+  c.rect(8, 8, 16, 2, (x, y) => (y === 8 ? ironLight : ironDark));
+  // Lantern body & warm torchlight.
+  c.rect(9, 10, 14, 16, (x, y) => {
+    if (x === 9 || x === 22) return iron;
+    if (x === 10 || x === 21) return ironDark;
+    const d = Math.hypot(x + 0.5 - 16, y + 0.5 - 18);
+    if (d < 2.3) return [255, 250, 220];
+    if (d < 4.5) return [255, 206, 92];
+    return [224, 130, 44];
+  });
+  c.rect(8, 26, 16, 3, (x, y) => (y === 26 ? ironLight : ironDark));
+  return c.outline();
+}
+
 /** F1 Telemetry: a red race car with a chequered flag. */
 function iconRaceCar() {
   const c = new Canvas(ICON, ICON);
@@ -1855,14 +1984,200 @@ function separator(lightFirst) {
 /* Run                                                                 */
 /* ------------------------------------------------------------------ */
 
+/** Peer Connections: tutoring table, chalkboard workshop, and warm lantern glow. */
+function paintPeerConnections() {
+  const c = new Canvas(PAINT_W, PAINT_H);
+  c.fill(bricks(STONE_BRICK, 111));
+  const floorY = 35;
+  c.rect(0, floorY, PAINT_W, PAINT_H - floorY, planks(OAK, 112));
+
+  // Chalkboard with proof tree / graph notes.
+  c.rect(10, 5, 42, 23, [98, 66, 40]);
+  c.rect(12, 7, 38, 19, (x, y) => (hash(x, y, 113) < 0.14 ? [40, 74, 56] : [32, 62, 46]));
+  text(c, "TUTORING", 15, 10, [236, 242, 232]);
+  c.line(17, 22, 25, 17, [190, 224, 200]);
+  c.line(25, 17, 33, 21, [190, 224, 200]);
+  c.line(33, 21, 43, 15, [255, 214, 92]);
+  for (const [nx, ny] of [
+    [17, 22],
+    [25, 17],
+    [33, 21],
+    [43, 15],
+  ]) {
+    c.rect(nx - 1, ny - 1, 2, 2, [255, 224, 120]);
+  }
+
+  // Hanging lantern on the right with warm light pool.
+  c.rect(64, 0, 1, 9, [50, 52, 58]);
+  c.rect(61, 9, 7, 8, (x, y) => (x === 61 || x === 67 || y === 9 || y === 16 ? [56, 60, 68] : [255, 218, 112]));
+  glow(c, 64.5, 14, 22, [255, 206, 110], 0.42);
+
+  // Study table & stacked notebooks.
+  c.rect(16, 30, 48, 2, [186, 144, 92]);
+  c.rect(18, 32, 3, 6, [118, 82, 46]);
+  c.rect(59, 32, 3, 6, [118, 82, 46]);
+  c.rect(24, 27, 8, 3, [64, 128, 206]);
+  c.rect(25, 25, 7, 2, [212, 68, 68]);
+  c.rect(45, 27, 9, 3, [238, 234, 214]);
+  return c;
+}
+
+/** Side quest: Spartan Math Club chalkboard + coin flip + math glyphs. */
+function questSmc() {
+  const c = new Canvas(PAINT_W, PAINT_H);
+  c.rect(0, 0, PAINT_W, PAINT_H, (x, y) => (hash(x, y, 121) < 0.14 ? [36, 70, 52] : [28, 56, 42]));
+  c.rect(0, 0, PAINT_W, 2, [112, 76, 44]);
+  c.rect(0, PAINT_H - 2, PAINT_W, 2, [112, 76, 44]);
+  c.rect(0, 0, 2, PAINT_H, [112, 76, 44]);
+  c.rect(PAINT_W - 2, 0, 2, PAINT_H, [112, 76, 44]);
+
+  // Gold coin ("Are You Smarter Than a Quarter?").
+  c.disc(22, 22.5, 11, (x, y, nx, ny) => {
+    const r = Math.hypot(nx, ny);
+    if (r > 0.86) return nx + ny < 0 ? [255, 232, 120] : [178, 122, 26];
+    return nx + ny < -0.3 ? [252, 218, 82] : [224, 174, 44];
+  });
+  c.stamp(MATH_GLYPHS.pi, { "#": [132, 82, 16] }, 19.5, 20);
+
+  text(c, "SMC", 42, 10, [255, 230, 120], [18, 36, 26]);
+  c.stamp(MATH_GLYPHS.sigma, { "#": [224, 238, 228] }, 42, 21);
+  c.stamp(MATH_GLYPHS.integral, { "#": [164, 214, 240] }, 54, 21);
+  c.stamp(MATH_GLYPHS.infinity, { "#": [244, 184, 96] }, 62, 23);
+  glow(c, 22, 22, 18, [255, 220, 110], 0.2);
+  return c;
+}
+
+/** Side quest: Physics & Astronomy Club planetary orbit & stars. */
+function questPhysicsClub() {
+  const c = new Canvas(PAINT_W, PAINT_H);
+  skyGradient(c, [
+    [8, 12, 34],
+    [16, 22, 58],
+    [28, 36, 86],
+  ]);
+  stars(c, { density: 0.03, seed: 131, colors: [[255, 255, 255], [174, 206, 255], [255, 228, 150]] });
+
+  // Glowing planet + tilted ring.
+  const px = 28;
+  const py = 22.5;
+  c.fill((x, y) => {
+    const dx = x + 0.5 - px;
+    const dy = y + 0.5 - py;
+    const rx = dx * 0.88 - dy * 0.47;
+    const ry = (dx * 0.47 + dy * 0.88) * 2.9;
+    const r = Math.hypot(rx, ry);
+    if (r >= 13 && r <= 17 && dy > -1) return [242, 198, 88];
+    return undefined;
+  });
+  c.disc(px, py, 9.5, (x, y, nx, ny) => {
+    if (nx + ny < -0.5) return [132, 210, 252];
+    if (nx + ny > 0.6) return [42, 82, 166];
+    return [74, 146, 224];
+  });
+  c.fill((x, y) => {
+    const dx = x + 0.5 - px;
+    const dy = y + 0.5 - py;
+    const rx = dx * 0.88 - dy * 0.47;
+    const ry = (dx * 0.47 + dy * 0.88) * 2.9;
+    const r = Math.hypot(rx, ry);
+    if (r >= 13 && r <= 17 && dy <= 1) return [255, 228, 134];
+    return undefined;
+  });
+
+  text(c, "P+A", 50, 11, [255, 228, 134], [12, 16, 40]);
+  c.stamp(MATH_GLYPHS.nabla, { "#": [156, 224, 255] }, 54, 22);
+  sparkle(c, 68, 28, 2, [255, 255, 240], [160, 210, 255]);
+  return c;
+}
+
+/** Side quest: No Limit Pokerbot Tournament — emerald felt, Aces, and bot visor. */
+function questPokerbot() {
+  const c = new Canvas(PAINT_W, PAINT_H);
+  c.fill((x, y) => {
+    const edge = x < 3 || y < 3 || x >= PAINT_W - 3 || y >= PAINT_H - 3;
+    if (edge) return [84, 52, 28];
+    return hash(x, y, 141) < 0.2 ? [20, 82, 46] : [26, 98, 56];
+  });
+
+  // Two hole cards on the left.
+  const card = (ox, oy, suitCol) => {
+    c.rect(ox, oy, 14, 19, (x, y) => (x === ox + 13 || y === oy + 18 ? [180, 186, 196] : [244, 244, 248]));
+    c.rect(ox + 5, oy + 7, 4, 4, suitCol);
+    c.set(ox + 6, oy + 6, suitCol);
+    c.set(ox + 7, oy + 6, suitCol);
+    c.set(ox + 2, oy + 2, suitCol);
+  };
+  card(12, 14, [24, 26, 32]);
+  card(23, 11, [202, 42, 46]);
+
+  // Bot head with glowing redstone visor.
+  const bx = 48;
+  const by = 11;
+  c.rect(bx, by, 18, 18, (x, y) => {
+    if (x === bx || y === by) return [188, 194, 206];
+    if (x === bx + 17 || y === by + 17) return [92, 98, 112];
+    return [138, 144, 158];
+  });
+  c.rect(bx + 3, by + 6, 12, 4, [24, 26, 32]);
+  c.rect(bx + 4, by + 7, 3, 2, [255, 86, 74]);
+  c.rect(bx + 11, by + 7, 3, 2, [255, 86, 74]);
+  c.rect(bx + 5, by + 13, 8, 2, [58, 62, 72]);
+  glow(c, bx + 9, by + 8, 10, [255, 96, 80], 0.22);
+  return c;
+}
+
+/** Music: Clair de Lune — moonlit sky, silver reflection over water, piano keys. */
+function musicClairDeLune() {
+  const c = new Canvas(48, 48);
+  skyGradient(
+    c,
+    [
+      [10, 14, 38],
+      [18, 26, 66],
+      [30, 44, 98],
+    ],
+    0,
+    30
+  );
+  stars(c, { density: 0.035, seed: 151, colors: [[255, 255, 255], [190, 214, 255]], until: 26 });
+
+  // Full silver moon + soft halo.
+  c.disc(32, 12, 6.2, (x, y, nx, ny) => {
+    const n = hash(x, y, 152);
+    if (nx + ny > 0.7) return [198, 210, 232];
+    return n < 0.25 ? [222, 232, 248] : [248, 250, 255];
+  });
+  glow(c, 32, 12, 15, [194, 216, 255], 0.28);
+
+  // Calm midnight lake with shimmering moonlight column.
+  c.fill((x, y) => {
+    if (y < 28 || y >= 39) return undefined;
+    const near = (y - 28) / 11;
+    const shimmer = Math.abs(x + 0.5 - 32) < 3.8 + near * 2 && hash(x, y, 153) < 0.55;
+    if (shimmer) return [214, 228, 250];
+    return mix([18, 30, 68], [10, 18, 44], near);
+  });
+
+  // Piano keys along the bottom edge.
+  c.rect(0, 39, 48, 9, (x) => ((x % 6 === 5) ? [120, 126, 142] : [242, 242, 246]));
+  for (let k = 0; k < 8; k++) {
+    if (k % 7 === 2 || k % 7 === 6) continue;
+    c.rect(k * 6 + 4, 39, 3, 5, [22, 24, 30]);
+  }
+  return c;
+}
+
 const logos = {
   "torus.png": iconTorus,
   "solar.png": iconSpyglass,
   "acm.png": iconBook,
+  "peer.png": iconPeer,
   "lowla.png": iconNoteBlock,
   "riot.png": iconObserver,
   "cops.png": iconCops,
   "f1.png": iconRaceCar,
+  "battle8.png": iconBattle8,
+  "foldproof.png": iconFoldProof,
 };
 for (const [file, draw] of Object.entries(logos)) {
   await save(draw(), ICON_SCALE, pub("logos", file));
@@ -1886,10 +2201,21 @@ const stills = {
   "galaxies.png": paintGalaxies,
   "standard-precision.png": paintStandardPrecision,
   "sep-lab.png": paintSepLab,
+  "peer-connections.png": paintPeerConnections,
 };
 for (const [file, draw] of Object.entries(stills)) {
   await save(draw(), PAINT_SCALE, pub("media", file));
 }
+
+const activityArt = {
+  "smc.png": questSmc,
+  "physics-club.png": questPhysicsClub,
+  "pokerbot.png": questPokerbot,
+};
+for (const [file, draw] of Object.entries(activityArt)) {
+  await save(draw(), PAINT_SCALE, pub("activities", file));
+}
+await save(musicClairDeLune(), 4, pub("activities", "music", "clair-de-lune.png"));
 
 // Reading covers use photos of the real book covers (public/activities/reading/*.jpg).
 // The pixel-art cover drawers above are kept for books that have no cover.

@@ -45,9 +45,13 @@ export default function NewsWidgetStrip() {
       {music && (
         <p className="news-widget__line">
           <span className="news-widget__label">Music rec: </span>
-          <ConfirmLink href={music.url} className="news-widget__link">
-            {music.album}
-          </ConfirmLink>{" "}
+          {music.url ? (
+            <ConfirmLink href={music.url} className="news-widget__link">
+              {music.album}
+            </ConfirmLink>
+          ) : (
+            <em>{music.album}</em>
+          )}{" "}
           by {music.artist}
         </p>
       )}

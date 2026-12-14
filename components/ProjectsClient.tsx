@@ -119,12 +119,12 @@ export default function ProjectsClient({ projects }: { projects: Project[] }) {
 
   return (
     <McSelectScreen
-      title={renaming ? "Rename World" : "Select World"}
+      title={renaming ? "Rename Project" : "Projects"}
       footer={
         renaming ? (
           <div className="mc-select-screen__actions">
             <label className="mc-rename-field">
-              <span>World Name</span>
+              <span>Project Name</span>
               <input
                 value={draftName}
                 onChange={(event) => setDraftName(event.target.value)}
@@ -147,20 +147,20 @@ export default function ProjectsClient({ projects }: { projects: Project[] }) {
               {selectedTarget ? (
                 <McOptionButton
                   href={selectedTarget}
-                  label="Play Selected World"
+                  label="Open Project"
                   ellipsis={false}
                   external
                 />
               ) : (
                 <span className="mc-button-wrap">
                   <button type="button" className="mc-button mc-button--half mc-button--disabled" disabled>
-                    Play Selected World
+                    Open Project
                   </button>
                 </span>
               )}
               <McOptionButton
                 href="https://github.com/ghaiaarav?tab=repositories"
-                label="Create New World"
+                label="All Repositories"
                 ellipsis={false}
                 external
               />
@@ -222,12 +222,12 @@ export default function ProjectsClient({ projects }: { projects: Project[] }) {
                 <div className="detail-panel__actions">
                   {project.demoUrl && project.demoUrl !== "#" && (
                     <McSmallButton href={project.demoUrl} external>
-                      Play Selected World
+                      Open Project
                     </McSmallButton>
                   )}
-                  {project.githubUrl && (
+                  {project.githubUrl && project.githubUrl !== project.demoUrl && (
                     <McSmallButton href={project.githubUrl} external>
-                      Open Folder
+                      Open Repo
                     </McSmallButton>
                   )}
                 </div>

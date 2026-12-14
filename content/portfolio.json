@@ -1,7 +1,7 @@
 {
   "name": "Aarav Ghai",
   "tagline": "Math · Physics · Computer Science",
-  "version": "Portfolio v1.42",
+  "version": "Portfolio v1.43",
   "splashTexts": [
     "I use Arch BTW!",
     "Also try stochastic processes!",
@@ -46,7 +46,8 @@
     "Applied Mathematics!",
     "GPA 3.85!",
     "Classical pianist!",
-    "Liebestraume No. 3!",
+    "Clair de Lune!",
+    "Op. 18 Adagio sostenuto!",
     "Predictive maintenance!",
     "What creating this website taught me about AI B2B SaaS..",
     "Shoutout to SMC!",
@@ -57,7 +58,12 @@
     "SJSU Spartan!",
     "OAuth + PKCE!",
     "NP is not in P!",
-    "Sub 200ms latency!",
+    "Battle of the Eight!",
+    "11x11 Spleef!",
+    "Rolling wall strategy!",
+    "arXiv:2611.18787!",
+    "109 Lean 4 theorems!",
+    "VibeCheck Finalist!",
     "ChromaDB!",
     "Click me!",
     "Try the Konami code!",
@@ -68,8 +74,8 @@
   ],
   "homeWidgets": {
     "recentNews": {
-      "text": "Preparing Liszt's Liebestraum No. 3 for a performance next semester",
-      "url": "/activities?tab=music"
+      "text": "Posted Cops & Robbers preprint (arXiv:2611.18787) and built Battle of the Eight for MATH 285A",
+      "url": "/experience?tab=papers"
     },
     "currentlyReading": [
       {
@@ -90,8 +96,8 @@
     ],
     "musicRecs": [
       {
-        "album": "Liebestraum No. 3 in A-flat major",
-        "artist": "Liszt; performing next semester",
+        "album": "Piano Concerto No. 2 in C minor, Op. 18 (II. Adagio sostenuto)",
+        "artist": "Sergei Rachmaninoff",
         "url": ""
       }
     ],
@@ -160,6 +166,13 @@
     ],
     "music": [
       {
+        "album": "Clair de Lune",
+        "artist": "Claude Debussy",
+        "url": "",
+        "kind": "performance",
+        "status": "learning"
+      },
+      {
         "album": "Liebestraum No. 3 in A-flat major",
         "artist": "Franz Liszt",
         "url": "",
@@ -203,23 +216,33 @@
     ],
     "sideQuests": [
       {
-        "id": "hypixel-skyblock",
-        "title": "Hypixel SkyBlock",
-        "achievement": "Top ~100 networth",
-        "period": "2019-2022",
-        "description": "Reached top ~100 networth on Hypixel SkyBlock through auction house market making; spotting mispriced items, managing inventory and liquidity risk, and running high-volume flips at scale. Thousands of completed auctions and bids are still indexed on SkyCofl.",
+        "id": "smc",
+        "title": "Spartan Mathematics Club",
+        "achievement": "President",
+        "period": "2025–present",
+        "description": "Run SJSU's math club. Hosted \"Are You Smarter Than a Quarter?\" (AYSTAQ), led by Dr. Edgar Bering: true/false math questions pitted against a coin flip (heads = true), with about 15 attendees. Set up an official Tradermath × Spartan Mathematics Club partnership: co-branded live trading and market-making games, a member discount, and sponsored prizes for club competitions.",
         "skills": [
-          "market making",
-          "arbitrage",
-          "pricing",
-          "inventory risk",
-          "execution speed"
+          "Event hosting",
+          "Partnerships",
+          "Leadership"
         ],
         "links": [
           {
-            "label": "SkyCofl auction history",
-            "url": "https://sky.coflnet.com/player/notsaywhat"
+            "label": "Tradermath",
+            "url": "https://www.tradermath.org/"
           }
+        ]
+      },
+      {
+        "id": "physics-club",
+        "title": "SJSU Physics & Astronomy Club",
+        "achievement": "President",
+        "period": "2025–present",
+        "description": "Lead SJSU's Physics & Astronomy Club, organizing talks, problem-solving sessions, stargazing nights, and undergraduate physics community events across the department.",
+        "skills": [
+          "Leadership",
+          "Event hosting",
+          "Physics outreach"
         ]
       },
       {
@@ -247,24 +270,6 @@
         ]
       },
       {
-        "id": "smc",
-        "title": "Spartan Mathematics Club",
-        "achievement": "President",
-        "period": "2025–present",
-        "description": "Run SJSU's math club. Hosted \"Are You Smarter Than a Quarter?\" (AYSTAQ), led by Dr. Edgar Bering: true/false math questions pitted against a coin flip (heads = true), with about 15 attendees. Set up an official Tradermath × Spartan Mathematics Club partnership: co-branded live trading and market-making games, a member discount, and sponsored prizes for club competitions.",
-        "skills": [
-          "Event hosting",
-          "Partnerships",
-          "Leadership"
-        ],
-        "links": [
-          {
-            "label": "Tradermath",
-            "url": "https://www.tradermath.org/"
-          }
-        ]
-      },
-      {
         "id": "no-limit",
         "title": "No Limit Pokerbot Tournament (Sequoia)",
         "achievement": "Competitor",
@@ -275,10 +280,72 @@
           "Bot design",
           "Python"
         ]
+      },
+      {
+        "id": "hypixel-skyblock",
+        "title": "Hypixel SkyBlock Market-Making",
+        "achievement": "Top ~100 of 16M players",
+        "period": "2019-2022",
+        "description": "Made markets in a player-driven order-book economy (Bazaar), quoting bid/ask spreads and managing inventory risk across 30+ concurrent orders. Ran cross-market arbitrage between the Bazaar and Auction House, capturing a 14% average margin per flip and growing net worth to 70B coins (Top 100 of 16M players). Thousands of completed auctions and bids are indexed on SkyCofl.",
+        "skills": [
+          "Market making",
+          "Arbitrage",
+          "Inventory risk",
+          "Python",
+          "Coflnet API"
+        ],
+        "links": [
+          {
+            "label": "SkyCofl auction history",
+            "url": "https://sky.coflnet.com/player/notsaywhat"
+          }
+        ]
       }
     ]
   },
   "honors": [
+    {
+      "category": "Leadership",
+      "title": "S.T. Saffold Leadership Scholarship",
+      "year": 2026,
+      "detail": "Associated Students of SJSU leadership award"
+    },
+    {
+      "category": "Academic",
+      "title": "SJSU Alumni Association Scholarship",
+      "year": 2026,
+      "detail": "2026–27 award"
+    },
+    {
+      "category": "Mathematics",
+      "title": "arXiv Preprint: The cop number of the flower snarks, and the generalized Petersen graphs with cop number two",
+      "year": 2026,
+      "detail": "Solo author · arXiv:2611.18787 [math.CO] · Lean 4 verified"
+    },
+    {
+      "category": "Computer Science",
+      "title": "VibeCheck Hackathon Finalist",
+      "year": 2026,
+      "detail": "FoldProof — Lean 4 verified heads-up Hold'em engine"
+    },
+    {
+      "category": "Mathematics",
+      "title": "arXiv Preprint: Coloring graphs of homologous spheres",
+      "year": 2026,
+      "detail": "With E. A. Bering IV, S. Ford, M. Lyon, O. Shah"
+    },
+    {
+      "category": "Computer Science",
+      "title": "PERC 2026 / arXiv",
+      "year": 2026,
+      "detail": "RIOT 2 classroom observation platform"
+    },
+    {
+      "category": "Computer Science",
+      "title": "ACM SIGCSE 2026 Publication",
+      "year": 2026,
+      "detail": "SEP Lab NLP research paper"
+    },
     {
       "category": "Mathematics",
       "title": "SJSU SCRUGS Lab Research",
@@ -290,18 +357,6 @@
       "title": "Galaxies + Star Clusters Lab",
       "year": 2025,
       "detail": "ML astrophysics research with Dr. Romanowsky"
-    },
-    {
-      "category": "Computer Science",
-      "title": "ACM SIGCSE 2026 Publication",
-      "year": 2026,
-      "detail": "SEP Lab NLP research paper"
-    },
-    {
-      "category": "Computer Science",
-      "title": "PERC 2026 / arXiv",
-      "year": 2026,
-      "detail": "RIOT classroom observation platform"
     },
     {
       "category": "Leadership",
@@ -322,47 +377,54 @@
       "detail": "Team #23287; Design, Innovate, Reach & Inspire awards"
     },
     {
-      "category": "Other",
-      "title": "Hypixel SkyBlock Top ~100 Networth",
-      "year": 2022,
-      "detail": "Auction house market maker; full history on SkyCofl"
-    },
-    {
       "category": "Academic",
       "title": "President's List / 3.85 GPA",
       "year": 2025,
       "detail": "B.S. Applied Mathematics, SJSU"
     },
     {
-      "category": "Mathematics",
-      "title": "arXiv Preprint: Coloring graphs of homologous spheres",
-      "year": 2026,
-      "detail": "With E. A. Bering IV, S. Ford, M. Lyon, O. Shah"
-    },
-    {
-      "category": "Academic",
-      "title": "SJSU Alumni Association Scholarship",
-      "year": 2026,
-      "detail": "2026–27 award"
+      "category": "Other",
+      "title": "Hypixel SkyBlock Top ~100 Networth",
+      "year": 2022,
+      "detail": "70B coins · Top 100 of 16M players; full history on SkyCofl"
     }
   ],
   "projects": [
     {
-      "id": "cops-and-robbers",
-      "title": "Cops & Robbers on Graphs",
+      "id": "battle-of-the-eight",
+      "title": "Battle of the Eight",
       "type": "Solo",
       "lastUpdated": "2026",
-      "scope": "Paper in progress",
-      "description": "Working on an open problem in pursuit-evasion games: how many cops does it take to guarantee catching a robber on a well-known family of graphs? Pairing hand-written proofs with exhaustive computer search over every game state. Paper in progress, Fall 2026.",
+      "scope": "MATH 285A · Minecraft 1.21.11",
+      "description": "Compares eight stochastic learning systems in 11x11 Spleef and chess under bounded adaptation budgets, paired with a Minecraft Java 1.21.11 datapack exhibition that visualizes verified match trajectories and adaptation traces in-world.",
       "tags": [
-        "Graph Theory",
-        "Game Theory",
-        "Combinatorics",
         "Python",
-        "LaTeX"
+        "Stochastic Learning",
+        "Minecraft 1.21.11",
+        "Game Theory",
+        "MATH 285A"
       ],
-      "imageUrl": "/logos/cops.png",
-      "demoUrl": "#"
+      "imageUrl": "/logos/battle8.png",
+      "demoUrl": "https://github.com/ghaiaarav/MATH285A-Final",
+      "githubUrl": "https://github.com/ghaiaarav/MATH285A-Final",
+      "featured": true
+    },
+    {
+      "id": "foldproof",
+      "title": "FoldProof",
+      "type": "Team",
+      "lastUpdated": "2026",
+      "scope": "VibeCheck Finalist · Formal Methods",
+      "description": "Co-developed a heads-up Texas Hold'em engine with a configurable, risk-sensitive poker agent and chess.com-style decision review evaluating EV across 45,540 turn outcomes and 990 river hands. Formalized 109 theorems in Lean 4 across game invariants, legal actions, information constraints, and river equilibrium properties.",
+      "tags": [
+        "Lean 4",
+        "TypeScript",
+        "Python",
+        "Formal Verification"
+      ],
+      "imageUrl": "/logos/foldproof.png",
+      "demoUrl": "https://github.com/DevomB/FoldProof",
+      "githubUrl": "https://github.com/DevomB/FoldProof"
     },
     {
       "id": "lowla",
@@ -384,24 +446,6 @@
       "featured": true
     },
     {
-      "id": "riot",
-      "title": "RIOT",
-      "type": "Team",
-      "lastUpdated": "2026",
-      "scope": "Research",
-      "description": "Production-ready classroom observation platform deployed on Google App Engine. OAuth + PKCE auth, real-time interaction system, timeline visualizations. Paper accepted to PERC 2026 and uploaded to arXiv (NSF-funded).",
-      "tags": [
-        "Python",
-        "Flask",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Bootstrap"
-      ],
-      "imageUrl": "/logos/riot.png",
-      "demoUrl": "https://arxiv.org/abs/2608.13740"
-    },
-    {
       "id": "f1-telemetry",
       "title": "F1 Telemetry Explorer",
       "type": "Solo",
@@ -419,23 +463,73 @@
       "imageUrl": "/logos/f1.png",
       "demoUrl": "https://github.com/ghaiaarav/F1-Telemetry-Explorer",
       "githubUrl": "https://github.com/ghaiaarav/F1-Telemetry-Explorer"
+    }
+  ],
+  "papers": [
+    {
+      "id": "cops-and-robbers",
+      "title": "The cop number of the flower snarks, and the generalized Petersen graphs with cop number two",
+      "authors": "Aarav Ghai",
+      "venue": "arXiv:2611.18787 [math.CO]",
+      "date": "Nov 2026",
+      "description": "Shows the flower snark J_n has cop number 3 for n >= 5 via a three-cop 'rolling wall' strategy and settles the Morris-Runte-Skelton conjecture classifying all generalized Petersen graphs with cop number 2, with the flower snark theorem and new lower bounds formally verified in Lean 4.",
+      "tags": [
+        "Graph Theory",
+        "Cops & Robbers",
+        "Lean 4",
+        "Combinatorics"
+      ],
+      "imageUrl": "/logos/cops.png",
+      "url": "https://arxiv.org/pdf/2611.18787"
     },
     {
-      "id": "foldproof",
-      "title": "FoldProof",
-      "type": "Team",
-      "lastUpdated": "2026",
-      "scope": "Formal Methods",
-      "description": "Design a poker bot's personality, play heads-up Texas Hold'em against it in the browser, then get a chess.com-style review of your calls and folds. The game engine runs in Lean 4, and Lean proofs check the rules, the bot, and the river grade.",
+      "id": "homologous-spheres",
+      "title": "Coloring graphs of homologous spheres",
+      "authors": "E. A. Bering IV, S. Ford, A. Ghai, M. Lyon, O. Shah",
+      "venue": "arXiv:2610.12347 [math.GT] · NSF-Funded",
+      "date": "Oct 2026",
+      "description": "Translates surface-topology graph coloring theorems into higher dimensions via homology, 3-manifold decompositions, and higher-dimensional analogues of curves, genus, clique number, and chromatic number.",
       "tags": [
-        "Lean 4",
-        "TypeScript",
-        "Node.js",
-        "Formal Verification"
+        "Combinatorial Topology",
+        "3-Manifolds",
+        "Graph Coloring",
+        "LaTeX"
       ],
-      "imageUrl": "/logos/devpost.png",
-      "demoUrl": "https://github.com/DevomB/FoldProof",
-      "githubUrl": "https://github.com/DevomB/FoldProof"
+      "imageUrl": "/logos/torus.png",
+      "url": "https://arxiv.org/abs/2610.12347"
+    },
+    {
+      "id": "riot-2",
+      "title": "Development of the RIOT 2 for LA-supported classrooms",
+      "authors": "Co-authored (PERC 2026)",
+      "venue": "PERC 2026 · arXiv:2608.13740 · NSF-Funded",
+      "date": "Aug 2026",
+      "description": "Revamped a classroom observation platform to production-ready Python 3.11/Flask deployed on Google App Engine with secure multi-user OAuth + PKCE authentication, Cloud Datastore, and real-time timeline visualizations.",
+      "tags": [
+        "Python",
+        "Flask",
+        "GOLANG",
+        "GCP",
+        "OAuth + PKCE"
+      ],
+      "imageUrl": "/logos/riot.png",
+      "url": "https://arxiv.org/abs/2608.13740"
+    },
+    {
+      "id": "sep-sigcse",
+      "title": "NLP & Clustering Analysis of Programming Learning Patterns",
+      "authors": "Co-authored with Dr. Tshukudu (SJSU SEP Lab)",
+      "venue": "ACM SIGCSE 2026 · NSF-Funded",
+      "date": "2026",
+      "description": "Applied NLP and k-means clustering with scikit-learn alongside statistical Likert analysis (t-tests via SPSS and Python) to detect language-related learning patterns in computer science education.",
+      "tags": [
+        "ACM SIGCSE 2026",
+        "NLP",
+        "scikit-learn",
+        "SPSS"
+      ],
+      "imageUrl": "/logos/acm.png",
+      "url": "https://scholar.google.com/citations?user=-fnGGHYAAAAJ"
     }
   ],
   "experience": [
@@ -447,13 +541,13 @@
       "location": "San Jose, CA",
       "dates": "Jan 2025 - Present",
       "description": "Peer tutor since Jan 2025; Lead Tutor since Aug 2025, training and mentoring new tutors and running weekly tutor development workshops.",
-      "imageUrl": "/logos/acm.png",
+      "imageUrl": "/logos/peer.png",
       "media": [
         {
           "type": "image",
-          "src": "/resource-packs/mathematics.png",
-          "title": "Peer Connections placeholder",
-          "blurb": "Tutoring and tutor training at SJSU Peer Connections."
+          "src": "/media/peer-connections.png",
+          "title": "SJSU Peer Connections",
+          "blurb": "Training ~20 new tutors and running weekly tutor development workshops at SJSU Peer Connections."
         }
       ],
       "bullets": [
@@ -474,7 +568,7 @@
       "team": "Team of 4",
       "location": "San Jose, CA",
       "dates": "Jun 2026 - Aug 2026",
-      "description": "Translating surface topology theorems into higher-dimensional settings with Dr. Bering. NSF-funded selective research team.",
+      "description": "Translating surface topology theorems into higher-dimensional settings with Dr. Bering in an NSF-funded selective 4-person research team.",
       "imageUrl": "/logos/torus.png",
       "media": [
         {
@@ -485,10 +579,10 @@
         }
       ],
       "bullets": [
-        "Identified analogues of curves, genus, clique number, and chromatic number in higher dimensions",
-        "Built rigorous arguments involving graph coloring, homology, and 3-manifold decompositions",
-        "Collaborated in a 4-person team to develop a generalized theorem framework",
-        "Co-authored preprint \"Coloring graphs of homologous spheres\" (Bering, Ford, Ghai, Lyon, Shah), arXiv:2610.12347 [math.GT], Oct 2026"
+        "Translated a surface topology theorem into higher dimensions via analogues of curves, genus, clique number, and chromatic number",
+        "Built rigorous mathematical arguments involving graph coloring, homology, and 3-manifold decompositions",
+        "Collaborated in a selective 4-person NSF-funded team to develop a generalized theorem framework",
+        "Co-authored preprint \"Coloring graphs of homologous spheres\" (Bering, Ford, Ghai, Lyon, Shah), arXiv:2610.12347 [math.GT]"
       ],
       "tech": [
         "LaTeX",
@@ -503,7 +597,7 @@
       "team": "Research team",
       "location": "San Jose, CA",
       "dates": "Aug 2025 - May 2026",
-      "description": "Estimating galaxy distances in the Euclid Deep Field North via ML and regression with Dr. Romanowsky.",
+      "description": "Estimating galaxy distances in the Euclid Deep Field North via ML and regression models with Dr. Romanowsky.",
       "imageUrl": "/logos/solar.png",
       "media": [
         {
@@ -527,11 +621,11 @@
     {
       "id": "standard-precision",
       "company": "Standard Precision Bellows",
-      "role": "Software Engineering Intern",
+      "role": "ML Engineering Intern",
       "team": "Operations team",
       "location": "Knoxville, TN",
       "dates": "Jun 2025 - Aug 2025",
-      "description": "Built predictive maintenance and analytics tooling for a precision metal bellows manufacturer.",
+      "description": "Built predictive maintenance and analytics tooling for a precision metal-bellows manufacturer.",
       "imageUrl": "/logos/mill.png",
       "media": [
         {
@@ -543,7 +637,7 @@
       ],
       "bullets": [
         "Built 2 predictive maintenance models, reducing machine downtime by 10%",
-        "Optimized packaging processes (SQL, Excel); reduced defect-related rework",
+        "Optimized packaging processes (SQL, Excel), reducing defect-related rework and improving quality",
         "Developed Tableau/Power BI dashboards for throughput and supply chain decisions"
       ],
       "tech": [
@@ -561,7 +655,7 @@
       "team": "Research team",
       "location": "San Jose, CA",
       "dates": "Oct 2024 - May 2025",
-      "description": "NLP and clustering research on language-related learning patterns with Dr. Tshukudu. NSF-funded.",
+      "description": "NLP and clustering research on language-related learning patterns with Dr. Tshukudu (NSF-funded).",
       "imageUrl": "/logos/acm.png",
       "media": [
         {
@@ -572,13 +666,13 @@
         }
       ],
       "bullets": [
-        "Applied NLP and k-clustering with sklearn to detect learning patterns",
-        "Analyzed Likert data via t-tests (SPSS, Python); paper published to ACM SIGCSE 2026",
-        "Implemented auto-scaling config with RESTful API for session recording and data management"
+        "Applied NLP and k-clustering analysis with sklearn to detect language-related learning patterns",
+        "Analyzed Likert data (t-tests) via SPSS and Python; paper published to ACM SIGCSE 2026",
+        "Implemented auto-scaling with 8-hour session management and RESTful API for session recording and data management"
       ],
       "tech": [
         "Python",
-        "sklearn",
+        "scikit-learn",
         "SPSS",
         "REST API"
       ]
@@ -613,8 +707,10 @@
     {
       "category": "Computer Science",
       "items": [
-        "Data Structures",
+        "Data Structures & Algorithms",
         "Operating Systems",
+        "Formal Verification",
+        "Stochastic Learning",
         "NLP",
         "Cryptography",
         "Machine Learning"
@@ -624,16 +720,29 @@
       "category": "Data & Tools",
       "items": [
         "Python",
+        "C++",
+        "SQL",
+        "R",
+        "Java",
+        "LaTeX",
+        "Lean 4",
+        "scikit-learn",
+        "NumPy",
+        "pandas",
         "ChromaDB",
-        "Cursor",
+        "Tableau",
+        "Power BI",
+        "SPSS",
+        "Excel",
+        "Linux",
         "Git",
         "Docker",
         "AWS",
         "GCP",
         "Azure",
-        "LaTeX",
-        "Lean 4",
-        "Terminal / PowerShell agentic coding"
+        "Cursor",
+        "Codex",
+        "LangChain"
       ]
     }
   ],
@@ -667,12 +776,44 @@
       "imageUrl": "/textures/vanilla/document.svg"
     },
     {
+      "id": "cops-paper",
+      "title": "Cops & Robbers Paper",
+      "kind": "Paper",
+      "description": "Cop number of flower snarks & generalized Petersen graphs (arXiv:2611.18787)",
+      "url": "https://arxiv.org/pdf/2611.18787",
+      "imageUrl": "/logos/cops.png"
+    },
+    {
+      "id": "topology-paper",
+      "title": "Topology Preprint",
+      "kind": "Paper",
+      "description": "Coloring graphs of homologous spheres (arXiv:2610.12347)",
+      "url": "https://arxiv.org/abs/2610.12347",
+      "imageUrl": "/logos/torus.png"
+    },
+    {
       "id": "riot-paper",
       "title": "RIOT 2 Paper",
       "kind": "Paper",
-      "description": "Development of the RIOT 2 for LA-supported classrooms",
+      "description": "Development of the RIOT 2 for LA-supported classrooms (arXiv:2608.13740)",
       "url": "https://arxiv.org/abs/2608.13740",
       "imageUrl": "/logos/riot.png"
+    },
+    {
+      "id": "battle-of-the-eight",
+      "title": "Battle of the Eight",
+      "kind": "Repository",
+      "description": "MATH 285A stochastic learning benchmark & Minecraft 1.21.11 exhibition",
+      "url": "https://github.com/ghaiaarav/MATH285A-Final",
+      "imageUrl": "/logos/battle8.png"
+    },
+    {
+      "id": "foldproof",
+      "title": "FoldProof",
+      "kind": "Repository",
+      "description": "Lean-verified heads-up Hold'em bot review",
+      "url": "https://github.com/DevomB/FoldProof",
+      "imageUrl": "/logos/foldproof.png"
     },
     {
       "id": "lowla",
@@ -689,22 +830,6 @@
       "description": "FastF1 telemetry analysis application",
       "url": "https://github.com/ghaiaarav/F1-Telemetry-Explorer",
       "imageUrl": "/logos/f1.png"
-    },
-    {
-      "id": "foldproof",
-      "title": "FoldProof",
-      "kind": "Repository",
-      "description": "Lean-verified heads-up Hold'em bot review",
-      "url": "https://github.com/DevomB/FoldProof",
-      "imageUrl": "/resource-packs/computer-science.png"
-    },
-    {
-      "id": "topology-paper",
-      "title": "Topology Preprint",
-      "kind": "Paper",
-      "description": "Coloring graphs of homologous spheres (arXiv:2610.12347)",
-      "url": "https://arxiv.org/abs/2610.12347",
-      "imageUrl": "/resource-packs/mathematics.png"
     }
   ],
   "about": {
@@ -738,7 +863,11 @@
     },
     {
       "label": "Projects shipped",
-      "value": "4"
+      "value": "5"
+    },
+    {
+      "label": "Lean 4 theorems formalized",
+      "value": "109+"
     },
     {
       "label": "Daily hours in the terminal",
@@ -783,8 +912,8 @@
   ],
   "resume": {
     "url": "/resume.pdf",
-    "updated": "Nov 2026",
-    "preview": "B.S. Applied Mathematics at SJSU - research in astrophysics, topology, and CS; published at SIGCSE & PERC; topology preprint on arXiv."
+    "updated": "Dec 2026",
+    "preview": "B.S. Applied Mathematics at SJSU - research in graph theory, topology, astrophysics, and CS; published at SIGCSE & PERC; preprints on arXiv (2610.12347, 2611.18787)."
   },
   "links": []
 }

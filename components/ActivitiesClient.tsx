@@ -12,14 +12,26 @@ import { useMemo, useState } from "react";
 type Tab = ActivityTab;
 
 const QUEST_VISUALS: Record<string, { src: string; alt: string; contain?: boolean }> = {
-  "hypixel-skyblock": {
-    src: "/activities/skycofl.png",
-    alt: "SkyCofl gold block",
-    contain: true,
+  smc: {
+    src: "/activities/smc.png",
+    alt: "Spartan Mathematics Club chalkboard",
+  },
+  "physics-club": {
+    src: "/activities/physics-club.png",
+    alt: "SJSU Physics & Astronomy Club",
   },
   "ftc-sciravens": {
     src: "/activities/sciravens.webp",
     alt: "SciRavens FTC Team 23287 logo",
+  },
+  "no-limit": {
+    src: "/activities/pokerbot.png",
+    alt: "No Limit Pokerbot Tournament",
+  },
+  "hypixel-skyblock": {
+    src: "/activities/skycofl.png",
+    alt: "SkyCofl gold block",
+    contain: true,
   },
 };
 
@@ -36,6 +48,7 @@ const READING_VISUALS: Record<string, string> = {
 };
 
 const MUSIC_VISUALS: Record<string, string> = {
+  "Clair de Lune": "/activities/music/clair-de-lune.png",
   "Ballade No. 1 in G minor, Op. 23": "/activities/music/chopin.jpg",
   "Liebestraum No. 3 in A-flat major": "/activities/music/liszt.jpg",
   "Piano performance recordings": "/activities/music/piano.jpg",
